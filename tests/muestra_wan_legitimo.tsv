@@ -1,0 +1,9 @@
+frame.time_epoch	eth.src	eth.dst	pppoed.code	pppoed.session_id	pppoed.tags.ac_name
+1793000000.10	00:1a:2b:3c:4d:01	ff:ff:ff:ff:ff:ff	0x09	0x0000	
+1793000000.12	00:aa:bb:cc:dd:01	00:1a:2b:3c:4d:01	0x07	0x0000	BRAS-LAB
+1793000000.15	00:1a:2b:3c:4d:01	00:aa:bb:cc:dd:01	0x19	0x0000	
+1793000000.18	00:aa:bb:cc:dd:01	00:1a:2b:3c:4d:01	0x65	0x0011	
+1793000010.00	00:1a:2b:3c:4d:02	ff:ff:ff:ff:ff:ff	0x09	0x0000	
+1793000010.03	00:aa:bb:cc:dd:01	00:1a:2b:3c:4d:02	0x07	0x0000	BRAS-LAB
+1793000010.05	00:1a:2b:3c:4d:02	00:aa:bb:cc:dd:01	0x19	0x0000	
+1793000010.07	00:aa:bb:cc:dd:01	00:1a:2b:3c:4d:02	0x65	0x0012	

@@ -1,0 +1,10 @@
+# Obligatorias
+numpy>=1.24
+pandas>=2.0
+scikit-learn>=1.3
+joblib>=1.3
+matplotlib>=3.7
+# Opcionales: si están instaladas se usan automáticamente
+statsmodels>=0.14     # ARIMA (si no: respaldo Hannan-Rissanen en NumPy)
+tensorflow>=2.15      # LSTM con Keras (si no: respaldo en NumPy)
+pyshark>=0.6          # lectura directa de PCAP (si no: exportación por campos de tshark)

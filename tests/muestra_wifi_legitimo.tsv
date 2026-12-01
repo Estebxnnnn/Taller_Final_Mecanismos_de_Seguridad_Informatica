@@ -1,0 +1,7 @@
+frame.time_epoch	wlan.sa	wlan.da	wlan.bssid	wlan.fc.type_subtype	eapol.keydes.key_info	wlan.rsn.ie.pmkid
+1793000000.00	3c:22:fb:00:00:01	00:aa:bb:00:00:10	00:aa:bb:00:00:10	0x0b		
+1793000000.01	3c:22:fb:00:00:01	00:aa:bb:00:00:10	00:aa:bb:00:00:10	0x00		
+1793000000.03	00:aa:bb:00:00:10	3c:22:fb:00:00:01	00:aa:bb:00:00:10	0x28	0x008a	
+1793000000.04	3c:22:fb:00:00:01	00:aa:bb:00:00:10	00:aa:bb:00:00:10	0x28	0x010a	
+1793000000.05	00:aa:bb:00:00:10	3c:22:fb:00:00:01	00:aa:bb:00:00:10	0x28	0x13ca	
+1793000000.06	3c:22:fb:00:00:01	00:aa:bb:00:00:10	00:aa:bb:00:00:10	0x28	0x030a	
