@@ -1,0 +1,8 @@
+,accuracy,precision_macro,recall_macro,f1_macro,fnr_ataques,fpr_normal,auc_roc_macro,cv_f1_macro_media,cv_f1_macro_std,cv_recall_macro_media,t_entrenamiento_s,latencia_inferencia_ms
+Árbol de decisión,0.9926,0.9614,0.9899,0.9749,0.0119,0.0069,0.9935,0.9729,0.0063,0.9837,1.66,0.0
+Random Forest,0.9987,0.9946,0.9954,0.995,0.0075,0.0007,0.9999,0.9905,0.0023,0.9901,22.72,0.0167
+SVM (RBF),0.9863,0.9221,0.9909,0.9539,0.0075,0.0143,0.9977,0.9434,0.0049,0.9914,131.54,0.1478
+MLP,0.9948,0.9817,0.9805,0.9811,0.0313,0.0027,0.9997,0.9757,0.0046,0.9747,48.73,0.0013
+"Isolation Forest (anomalías, binario)",0.9344,0.638,0.6304,0.6342,0.3696,0.0355,0.9555,,,,,
+Híbrido RF + Isolation Forest (binario),0.9669,0.7343,0.9925,0.8441,0.0075,0.0356,,,,,,
+Reglas estáticas (línea base),0.9675,0.9377,0.8092,0.8644,0.2846,0.0075,,,,,,

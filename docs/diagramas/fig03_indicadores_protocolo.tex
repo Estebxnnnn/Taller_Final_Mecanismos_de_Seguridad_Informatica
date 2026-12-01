@@ -1,0 +1,57 @@
+% Fuente TikZ de la figura del documento (Sección V). Compilar con: xelatex fig03_indicadores_protocolo.tex
+\documentclass[border=4pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\newfontfamily\diag{DejaVu Sans}
+\setmonofont{Liberation Mono}[Mapping=]
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,fit,backgrounds}
+\definecolor{azF}{HTML}{DCE6F1}\definecolor{azB}{HTML}{1F4E79}
+\definecolor{naF}{HTML}{FDE4D6}\definecolor{naB}{HTML}{C55A11}
+\definecolor{veF}{HTML}{E2EFDA}\definecolor{veB}{HTML}{548235}
+\definecolor{grB}{HTML}{595959}
+\tikzset{
+ caja/.style={draw=azB,fill=azF,rounded corners=4pt,line width=0.6pt,align=center,font=\diag\fontsize{6.6}{7.8}\selectfont,inner sep=3pt},
+ ia/.style={caja,draw=naB,fill=naF},
+ dato/.style={caja,draw=veB,fill=veF},
+ dec/.style={draw=azB,fill=white,diamond,aspect=2.2,line width=0.6pt,align=center,font=\diag\fontsize{6.2}{7}\selectfont,inner sep=0.5pt},
+ fl/.style={-{Stealth[length=4pt]},draw=azB,line width=0.6pt},
+ et/.style={font=\diag\fontsize{6}{7}\selectfont,text=black},
+}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+% ---------- (a) PPPoE Discovery ----------
+\begin{scope}
+\foreach \x/\t/\s in {1.1/{Cliente PPPoE}/caja, 4.9/{Access Concentrator\\legítimo}/caja, 8.6/{Concentrador falso\\(adversario)}/ia}{
+  \node[\s,minimum width=2.4cm,minimum height=0.75cm] at (\x,0) {\t};
+  \draw[grB,dashed,line width=0.4pt] (\x,-0.4) -- (\x,-4.75);}
+\draw[fl] (1.1,-0.95) -- node[et,above,pos=0.5]{PADI (difusión)} (4.9,-0.95);
+\draw[fl,dashed] (4.9,-0.95) -- (8.6,-0.95);
+\draw[fl,draw=naB] (8.6,-1.55) -- node[et,above,pos=0.75,text=naB]{PADO (responde antes)} (1.1,-1.55);
+\draw[fl] (4.9,-2.1) -- node[et,above]{PADO} (1.1,-2.1);
+\draw[fl] (1.1,-2.65) -- node[et,above]{PADR} (4.9,-2.65);
+\draw[fl] (4.9,-3.2) -- node[et,above]{PADS (Session-ID)} (1.1,-3.2);
+\node[et] at (3.0,-3.62) {sesión PPP establecida};
+\draw[fl,draw=naB] (8.6,-4.25) -- node[et,above,text=naB]{PADT con Session-ID ajeno} (4.9,-4.25);
+\node[dato,text width=8.6cm,font=\diag\fontsize{6.2}{7.4}\selectfont] at (4.85,-5.25) {Indicadores: concentradores distintos $\cdot$ tasa de PADO $\cdot$ intervalo de respuesta\\reuso de Session-ID $\cdot$ PADT de sesión ajena};
+\node[font=\diag\fontsize{7.2}{8}\selectfont] at (4.85,-6.0) {(a) Fase de Discovery de PPPoE};
+\end{scope}
+% ---------- (b) EAPOL ----------
+\begin{scope}[xshift=10.3cm]
+\foreach \x/\t/\s in {1.1/{Cliente legítimo}/caja, 4.9/{Punto de acceso\\WPA2-PSK}/caja, 8.6/{Solicitante\\sospechoso}/ia}{
+  \node[\s,minimum width=2.4cm,minimum height=0.75cm] at (\x,0) {\t};
+  \draw[grB,dashed,line width=0.4pt] (\x,-0.4) -- (\x,-4.75);}
+\draw[fl] (1.1,-0.85) -- node[et,above]{Autenticación / asociación} (4.9,-0.85);
+\draw[fl] (4.9,-1.35) -- node[et,above]{M1: ANonce (+ PMKID)} (1.1,-1.35);
+\draw[fl] (1.1,-1.85) -- node[et,above]{M2: SNonce + MIC} (4.9,-1.85);
+\draw[fl] (4.9,-2.35) -- node[et,above]{M3} (1.1,-2.35);
+\draw[fl] (1.1,-2.85) -- node[et,above]{M4: handshake completo} (4.9,-2.85);
+\draw[fl,draw=naB] (8.6,-3.3) -- node[et,above,text=naB]{Asociación} (4.9,-3.3);
+\draw[fl,draw=naB] (4.9,-3.8) -- node[et,above,text=naB]{M1 con PMKID en el RSN IE} (8.6,-3.8);
+\node[et,text=naB,fill=white,inner sep=1pt] at (8.6,-4.3) {sin M2: abandona};
+\node[dato,text width=8.6cm,font=\diag\fontsize{6.2}{7.4}\selectfont] at (4.85,-5.25) {Indicadores: M1 sin M2 $\cdot$ PMKID en M1 $\cdot$ tiempo asociación--abandono\\handshakes completados $\cdot$ BSSID contactados};
+\node[font=\diag\fontsize{7.2}{8}\selectfont] at (4.85,-6.0) {(b) Intercambio EAPOL de cuatro vías (IEEE 802.11i)};
+\end{scope}
+\end{tikzpicture}
+\end{document}

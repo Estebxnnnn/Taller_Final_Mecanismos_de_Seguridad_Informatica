@@ -1,0 +1,57 @@
+% Fuente TikZ de la figura del documento (Sección V). Compilar con: xelatex fig04_motor_decision.tex
+\documentclass[border=4pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\newfontfamily\diag{DejaVu Sans}
+\setmonofont{Liberation Mono}[Mapping=]
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,fit,backgrounds}
+\definecolor{azF}{HTML}{DCE6F1}\definecolor{azB}{HTML}{1F4E79}
+\definecolor{naF}{HTML}{FDE4D6}\definecolor{naB}{HTML}{C55A11}
+\definecolor{veF}{HTML}{E2EFDA}\definecolor{veB}{HTML}{548235}
+\definecolor{grB}{HTML}{595959}
+\tikzset{
+ caja/.style={draw=azB,fill=azF,rounded corners=4pt,line width=0.6pt,align=center,font=\diag\fontsize{6.6}{7.8}\selectfont,inner sep=3pt},
+ ia/.style={caja,draw=naB,fill=naF},
+ dato/.style={caja,draw=veB,fill=veF},
+ dec/.style={draw=azB,fill=white,diamond,aspect=2.2,line width=0.6pt,align=center,font=\diag\fontsize{6.2}{7}\selectfont,inner sep=0.5pt},
+ fl/.style={-{Stealth[length=4pt]},draw=azB,line width=0.6pt},
+ et/.style={font=\diag\fontsize{6}{7}\selectfont,text=black},
+}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[caja,minimum width=2.4cm,minimum height=0.9cm] (in) at (0,0) {Registro clasificado\\(clase, confianza,\\anomalía)};
+\node[dec] (d1) at (3.05,0) {¿clase\\normal?};
+\node[dec] (d3) at (6.0,0) {¿MAC ya\\bloqueada?};
+\node[dec] (d4) at (8.95,0) {¿confianza\\$\geq$ 0,85?};
+\node[dec] (d6) at (11.9,0) {¿tipo de\\ataque?};
+\node[dec] (d2) at (3.05,1.75) {¿anomalía\\(IF)?};
+\node[caja,minimum width=1.9cm] (baja) at (6.0,1.75) {Alerta baja\\(revisión humana)};
+\node[et] (nada) at (0.75,1.75) {Sin acción};
+\node[et,align=center] (omit) at (6.0,-1.45) {Se omite\\(ya contenida)};
+\node[dec] (d5) at (8.95,1.75) {¿confianza\\$\geq$ 0,60?};
+\node[caja,minimum width=1.9cm] (media) at (11.9,1.75) {Alerta media\\(administrador)};
+\node[et] (reg) at (8.95,3.05) {Solo registro};
+\node[ia,minimum width=3.9cm,minimum height=1.05cm] (ppp) at (15.6,0.85) {Terminar sesión (\texttt{accel-cmd})\\\texttt{ebtables} DROP de la MAC\\(+ desactivar ONU clonada)};
+\node[ia,minimum width=3.9cm,minimum height=1.05cm] (wifi) at (15.6,-0.85) {MAC a la lista de denegación\\del AP (\texttt{hostapd\_cli deny\_acl})};
+\node[dato,minimum width=6.4cm] (blk) at (14.1,-2.4) {Bloqueo temporal de 15 min $\times\,2^{k-1}$ (reincidencia $k$, máx. 24 h)\\Alerta alta y registro del evento en el histórico};
+\node[caja,draw=naB,minimum width=3.9cm] (psk) at (5.5,-2.4) {Si hay $\geq$ 20 intentos PMKID en 24 h:\\recomendar rotar la PSK / WPA3-SAE};
+\draw[fl] (in) -- (d1);
+\draw[fl] (d1) -- node[et,above]{no} (d3);
+\draw[fl] (d3) -- node[et,above]{no} (d4);
+\draw[fl] (d4) -- node[et,above]{sí} (d6);
+\draw[fl] (d1) -- node[et,right]{sí} (d2);
+\draw[fl] (d2) -- node[et,above]{sí} (baja);
+\draw[fl] (d2) -- node[et,above]{no} (nada);
+\draw[fl] (d3) -- node[et,right]{sí} (omit);
+\draw[fl] (d4) -- node[et,right]{no} (d5);
+\draw[fl] (d5) -- node[et,above]{sí} (media);
+\draw[fl] (d5) -- node[et,right]{no} (reg);
+\draw[fl] (d6.north) |- node[et,above,pos=0.75]{PPPoE/GPON} (ppp.west);
+\draw[fl] (d6.south) |- node[et,below,pos=0.75]{PMKID} (wifi.west);
+\draw[fl] (wifi.south) -- (wifi.south|-blk.north);
+\draw[fl] (ppp.east) -- ++(0.25,0) |- (blk.east);
+\draw[fl,dashed] (blk.west) -- node[et,above]{solo PMKID} (psk.east);
+\end{tikzpicture}
+\end{document}

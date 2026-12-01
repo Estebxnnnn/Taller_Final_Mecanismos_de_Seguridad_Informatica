@@ -1,0 +1,9 @@
+variante_no_vista,clase,n,detectada_como_ataque,clase_correcta,isolation_forest_detecta,hibrido_detecta,reglas_detectada
+hijack,pppoe_spoof,463,0.3067,0.3067,0.6501,0.784,0.7171
+multi_bssid,pmkid,444,0.8829,0.8829,1.0,1.0,0.9527
+onu_clone,pppoe_spoof,353,0.0,0.0,0.0028,0.0028,1.0
+padi_flood,pppoe_spoof,288,0.0,0.0,0.934,0.934,1.0
+rapido,pmkid,708,0.2768,0.2768,1.0,1.0,0.8531
+rogue_ac,pppoe_spoof,538,0.2751,0.2751,0.1431,0.4126,0.5112
+sigiloso_wan,pppoe_spoof,272,0.5625,0.5625,0.0074,0.5662,0.0
+sigiloso_wifi,pmkid,287,0.0697,0.0697,0.9024,0.9024,0.0

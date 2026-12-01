@@ -1,0 +1,112 @@
+== 1/6 Generación de datos de laboratorio (características)      ==
+[simulacion] 37184 registros -> /home/claude/proyecto_ia_seguridad/data/eventos_features.csv
+etiqueta
+normal         33831
+pppoe_spoof     1914
+pmkid           1439
+etiqueta     variante     
+normal       legitimo         33831
+pmkid        rapido             708
+             multi_bssid        444
+             sigiloso_wifi      287
+pppoe_spoof  rogue_ac           538
+             hijack             463
+             onu_clone          353
+             padi_flood         288
+             sigiloso_wan       272
+== 2/6 Detección: entrenamiento y comparación de modelos (V-D)   ==
+[deteccion] entrenamiento=29747  prueba=7437
+  Árbol de decisión    F1=0.9749 AUC=0.9935 FNR=0.0119
+  Random Forest        F1=0.9950 AUC=0.9999 FNR=0.0075
+  SVM (RBF)            F1=0.9539 AUC=0.9977 FNR=0.0075
+  MLP                  F1=0.9811 AUC=0.9997 FNR=0.0313
+              precision    recall  f1-score   support
+
+      normal     0.9993    0.9993    0.9993      6766
+       pmkid     0.9897    1.0000    0.9948       288
+ pppoe_spoof     0.9947    0.9869    0.9908       383
+
+    accuracy                         0.9987      7437
+   macro avg     0.9946    0.9954    0.9950      7437
+weighted avg     0.9987    0.9987    0.9987      7437
+
+     variante       clase   n  recall_rf  recall_reglas
+       hijack pppoe_spoof  84      1.000         0.7500
+  multi_bssid       pmkid  96      1.000         0.9792
+    onu_clone pppoe_spoof  76      1.000         1.0000
+   padi_flood pppoe_spoof  71      1.000         1.0000
+       rapido       pmkid 139      1.000         0.8417
+     rogue_ac pppoe_spoof 101      1.000         0.5842
+ sigiloso_wan pppoe_spoof  51      0.902         0.0000
+sigiloso_wifi       pmkid  53      1.000         0.0000
+variante_no_vista       clase   n  detectada_como_ataque  clase_correcta  isolation_forest_detecta  hibrido_detecta  reglas_detectada
+           hijack pppoe_spoof 463                 0.3067          0.3067                    0.6501           0.7840            0.7171
+      multi_bssid       pmkid 444                 0.8829          0.8829                    1.0000           1.0000            0.9527
+        onu_clone pppoe_spoof 353                 0.0000          0.0000                    0.0028           0.0028            1.0000
+       padi_flood pppoe_spoof 288                 0.0000          0.0000                    0.9340           0.9340            1.0000
+           rapido       pmkid 708                 0.2768          0.2768                    1.0000           1.0000            0.8531
+         rogue_ac pppoe_spoof 538                 0.2751          0.2751                    0.1431           0.4126            0.5112
+     sigiloso_wan pppoe_spoof 272                 0.5625          0.5625                    0.0074           0.5662            0.0000
+    sigiloso_wifi       pmkid 287                 0.0697          0.0697                    0.9024           0.9024            0.0000
+[deteccion] modelo -> /home/claude/proyecto_ia_seguridad/modelos/modelo_deteccion.pkl
+== 3/6 Flujo integrado: detección -> mitigación -> histórico (V-G) ==
+{
+  "registros_procesados": 37184,
+  "latencia_deteccion_ms_por_registro": 0.0138,
+  "latencia_motor_mitigacion_ms_por_registro": 0.0102,
+  "acciones": {
+    "ninguna": 32783,
+    "terminar_sesion+bloqueo_mac": 1814,
+    "deny_acl_temporal": 1431,
+    "revision_manual": 1048,
+    "alerta_admin": 100,
+    "registro": 8
+  },
+  "alertas_por_prioridad": {
+    "ALTA": 3245,
+    "BAJA": 1056,
+    "MEDIA": 100
+  },
+  "recomendacion_rotacion_psk": true,
+  "eventos_en_historico": 3353
+}
+                   esquema  ataques  MTTR_media_s  mediana_s  p90_s  contenidos_<2min_%
+Mitigación asistida por IA      671          74.4       34.3   58.9                92.3
+          Reglas estáticas      671         602.2       43.0 2161.6                71.5
+          Respuesta manual      671        2081.3     1815.5 3427.4                 0.0
+== 4/6 Pronóstico ARIMA / LSTM y nivel de riesgo (V-F)           ==
+
+[pronostico] PPPoE/GPON: ARIMA(3,0,0)x(1,0,0)[24] (numpy (Hannan-Rissanen)), LSTM numpy (BPTT + Adam)
+                    MAE_horario  RMSE_horario  MAE_total_diario  exactitud_nivel_riesgo  recall_horas_alto_riesgo  precision_horas_alto_riesgo  aciertos_top6_horas
+ARIMA                    1.3223        1.9911            23.827                  0.4940                    0.0000                          NaN               0.2857
+LSTM                     1.1730        1.7389            17.657                  0.4405                    0.1429                       0.8333               0.4286
+Ingenuo estacional       1.9167        2.8284            35.714                  0.3631                    0.1714                       0.1579               0.4048
+Perfil horario           1.1997        1.8166            21.008                  0.5357                    0.1429                       0.4545               0.4286
+Oráculo (λ real)         0.9964        1.3127             7.967                  0.5536                    0.2857                       0.9091               0.4524
+
+[pronostico] WiFi (PMKID): ARIMA(2,0,2) (numpy (Hannan-Rissanen)), LSTM numpy (BPTT + Adam)
+                    MAE_horario  RMSE_horario  MAE_total_diario  exactitud_nivel_riesgo  recall_horas_alto_riesgo  precision_horas_alto_riesgo  aciertos_top6_horas
+ARIMA                    0.8596        1.1207             7.238                  0.3512                    0.0000                          NaN               0.4048
+LSTM                     0.8328        1.0940             5.857                  0.4464                    0.0513                       1.0000               0.4048
+Ingenuo estacional       1.0595        1.5158             7.429                  0.3631                    0.2564                       0.2632               0.2619
+Perfil horario           0.8580        1.0944             7.408                  0.4405                    0.2051                       0.5000               0.4286
+Oráculo (λ real)         0.8539        1.0559             3.094                  0.4762                    0.0769                       0.5000               0.4048
+
+=== PANEL DE RIESGO – PRÓXIMAS 24 H ===
+  PPPoE/GPON     riesgo BAJO  | ~24.5 ataques esperados (LSTM) | ventanas alto riesgo: ninguna
+  WiFi (PMKID)   riesgo BAJO  | ~15.6 ataques esperados (LSTM) | ventanas alto riesgo: ninguna
+== 5/6 Figuras de la Discusión de Resultados (Fig. 6-10)          ==
+[figuras] fig06_matrices_confusion
+[figuras] fig07_sensibilidad_por_variante
+[figuras] fig08_variantes_no_vistas
+[figuras] fig09_tiempo_respuesta
+[figuras] fig10_pronostico
+[figuras] -> /home/claude/proyecto_ia_seguridad/resultados/figuras/documento
+== 6/6 Pruebas unitarias                                         ==
+OK test_extraccion_wan_legitimo
+OK test_extraccion_wifi_legitimo
+OK test_reglas_no_marcan_trafico_legitimo
+OK test_motor_mitigacion_umbral_y_reincidencia
+OK test_desbloqueo_segun_segmento
+OK test_lectura_pcap_con_pyshark_simulado
+Listo. Resultados en ../resultados/ ; figuras del documento en ../resultados/figuras/documento/

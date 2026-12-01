@@ -1,0 +1,46 @@
+{
+  "registros_procesados": 37184,
+  "latencia_deteccion_ms_por_registro": 0.0397,
+  "latencia_motor_mitigacion_ms_por_registro": 0.2801,
+  "acciones": {
+    "ninguna": 32783,
+    "terminar_sesion+bloqueo_mac": 1814,
+    "deny_acl_temporal": 1431,
+    "revision_manual": 1048,
+    "alerta_admin": 100,
+    "registro": 8
+  },
+  "alertas_por_prioridad": {
+    "ALTA": 3245,
+    "BAJA": 1056,
+    "MEDIA": 100
+  },
+  "recomendacion_rotacion_psk": true,
+  "eventos_en_historico": 3353,
+  "tiempo_respuesta": [
+    {
+      "esquema": "Mitigación asistida por IA",
+      "ataques": 671,
+      "MTTR_media_s": 74.4,
+      "mediana_s": 34.3,
+      "p90_s": 58.9,
+      "contenidos_<2min_%": 92.3
+    },
+    {
+      "esquema": "Reglas estáticas",
+      "ataques": 671,
+      "MTTR_media_s": 602.2,
+      "mediana_s": 43.0,
+      "p90_s": 2161.6,
+      "contenidos_<2min_%": 71.5
+    },
+    {
+      "esquema": "Respuesta manual",
+      "ataques": 671,
+      "MTTR_media_s": 2081.3,
+      "mediana_s": 1815.5,
+      "p90_s": 3427.4,
+      "contenidos_<2min_%": 0.0
+    }
+  ]
+}

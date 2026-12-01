@@ -1,0 +1,258 @@
+{
+  "PPPoE/GPON": {
+    "modelo": "LSTM",
+    "ataques_esperados_24h": 24.5,
+    "nivel_riesgo_24h": "bajo",
+    "ventanas_alto_riesgo": [],
+    "por_hora": [
+      {
+        "hora": "2026-10-27 00:00",
+        "esperado": 1.31,
+        "nivel": "medio"
+      },
+      {
+        "hora": "2026-10-27 01:00",
+        "esperado": 1.6,
+        "nivel": "medio"
+      },
+      {
+        "hora": "2026-10-27 02:00",
+        "esperado": 2.27,
+        "nivel": "medio"
+      },
+      {
+        "hora": "2026-10-27 03:00",
+        "esperado": 2.41,
+        "nivel": "medio"
+      },
+      {
+        "hora": "2026-10-27 04:00",
+        "esperado": 1.79,
+        "nivel": "medio"
+      },
+      {
+        "hora": "2026-10-27 05:00",
+        "esperado": 1.19,
+        "nivel": "medio"
+      },
+      {
+        "hora": "2026-10-27 06:00",
+        "esperado": 0.88,
+        "nivel": "bajo"
+      },
+      {
+        "hora": "2026-10-27 07:00",
+        "esperado": 0.7,
+        "nivel": "bajo"
+      },
+      {
+        "hora": "2026-10-27 08:00",
+        "esperado": 0.58,
+        "nivel": "bajo"
+      },
+      {
+        "hora": "2026-10-27 09:00",
+        "esperado": 0.47,
+        "nivel": "bajo"
+      },
+      {
+        "hora": "2026-10-27 10:00",
+        "esperado": 0.41,
+        "nivel": "bajo"
+      },
+      {
+        "hora": "2026-10-27 11:00",
+        "esperado": 0.43,
+        "nivel": "bajo"
+      },
+      {
+        "hora": "2026-10-27 12:00",
+        "esperado": 0.49,
+        "nivel": "bajo"
+      },
+      {
+        "hora": "2026-10-27 13:00",
+        "esperado": 0.59,
+        "nivel": "bajo"
+      },
+      {
+        "hora": "2026-10-27 14:00",
+        "esperado": 0.71,
+        "nivel": "bajo"
+      },
+      {
+        "hora": "2026-10-27 15:00",
+        "esperado": 0.79,
+        "nivel": "bajo"
+      },
+      {
+        "hora": "2026-10-27 16:00",
+        "esperado": 0.82,
+        "nivel": "bajo"
+      },
+      {
+        "hora": "2026-10-27 17:00",
+        "esperado": 0.83,
+        "nivel": "bajo"
+      },
+      {
+        "hora": "2026-10-27 18:00",
+        "esperado": 0.84,
+        "nivel": "bajo"
+      },
+      {
+        "hora": "2026-10-27 19:00",
+        "esperado": 0.88,
+        "nivel": "bajo"
+      },
+      {
+        "hora": "2026-10-27 20:00",
+        "esperado": 0.97,
+        "nivel": "bajo"
+      },
+      {
+        "hora": "2026-10-27 21:00",
+        "esperado": 1.1,
+        "nivel": "medio"
+      },
+      {
+        "hora": "2026-10-27 22:00",
+        "esperado": 1.22,
+        "nivel": "medio"
+      },
+      {
+        "hora": "2026-10-27 23:00",
+        "esperado": 1.27,
+        "nivel": "medio"
+      }
+    ]
+  },
+  "WiFi (PMKID)": {
+    "modelo": "LSTM",
+    "ataques_esperados_24h": 15.6,
+    "nivel_riesgo_24h": "bajo",
+    "ventanas_alto_riesgo": [],
+    "por_hora": [
+      {
+        "hora": "2026-10-27 00:00",
+        "esperado": 0.77,
+        "nivel": "bajo"
+      },
+      {
+        "hora": "2026-10-27 01:00",
+        "esperado": 0.59,
+        "nivel": "bajo"
+      },
+      {
+        "hora": "2026-10-27 02:00",
+        "esperado": 0.48,
+        "nivel": "bajo"
+      },
+      {
+        "hora": "2026-10-27 03:00",
+        "esperado": 0.39,
+        "nivel": "bajo"
+      },
+      {
+        "hora": "2026-10-27 04:00",
+        "esperado": 0.36,
+        "nivel": "bajo"
+      },
+      {
+        "hora": "2026-10-27 05:00",
+        "esperado": 0.41,
+        "nivel": "bajo"
+      },
+      {
+        "hora": "2026-10-27 06:00",
+        "esperado": 0.56,
+        "nivel": "bajo"
+      },
+      {
+        "hora": "2026-10-27 07:00",
+        "esperado": 0.73,
+        "nivel": "bajo"
+      },
+      {
+        "hora": "2026-10-27 08:00",
+        "esperado": 0.81,
+        "nivel": "bajo"
+      },
+      {
+        "hora": "2026-10-27 09:00",
+        "esperado": 0.78,
+        "nivel": "bajo"
+      },
+      {
+        "hora": "2026-10-27 10:00",
+        "esperado": 0.72,
+        "nivel": "bajo"
+      },
+      {
+        "hora": "2026-10-27 11:00",
+        "esperado": 0.66,
+        "nivel": "bajo"
+      },
+      {
+        "hora": "2026-10-27 12:00",
+        "esperado": 0.61,
+        "nivel": "bajo"
+      },
+      {
+        "hora": "2026-10-27 13:00",
+        "esperado": 0.57,
+        "nivel": "bajo"
+      },
+      {
+        "hora": "2026-10-27 14:00",
+        "esperado": 0.54,
+        "nivel": "bajo"
+      },
+      {
+        "hora": "2026-10-27 15:00",
+        "esperado": 0.54,
+        "nivel": "bajo"
+      },
+      {
+        "hora": "2026-10-27 16:00",
+        "esperado": 0.57,
+        "nivel": "bajo"
+      },
+      {
+        "hora": "2026-10-27 17:00",
+        "esperado": 0.59,
+        "nivel": "bajo"
+      },
+      {
+        "hora": "2026-10-27 18:00",
+        "esperado": 0.55,
+        "nivel": "bajo"
+      },
+      {
+        "hora": "2026-10-27 19:00",
+        "esperado": 0.44,
+        "nivel": "bajo"
+      },
+      {
+        "hora": "2026-10-27 20:00",
+        "esperado": 0.43,
+        "nivel": "bajo"
+      },
+      {
+        "hora": "2026-10-27 21:00",
+        "esperado": 0.8,
+        "nivel": "bajo"
+      },
+      {
+        "hora": "2026-10-27 22:00",
+        "esperado": 1.44,
+        "nivel": "medio"
+      },
+      {
+        "hora": "2026-10-27 23:00",
+        "esperado": 1.22,
+        "nivel": "medio"
+      }
+    ]
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "PPPoE/GPON": {
+    "segmento": "PPPoE/GPON",
+    "orden_arima": "ARIMA(3,0,0)x(1,0,0)[24]",
+    "backend_arima": "numpy (Hannan-Rissanen)",
+    "backend_lstm": "numpy (BPTT + Adam)",
+    "umbral_medio": 1.0,
+    "umbral_alto": 3.0,
+    "perdida_lstm_final": 0.01102,
+    "metricas": {
+      "ARIMA": {
+        "MAE_horario": 1.3223,
+        "RMSE_horario": 1.9911,
+        "MAE_total_diario": 23.827,
+        "exactitud_nivel_riesgo": 0.494,
+        "recall_horas_alto_riesgo": 0.0,
+        "precision_horas_alto_riesgo": NaN,
+        "aciertos_top6_horas": 0.2381
+      },
+      "LSTM": {
+        "MAE_horario": 1.173,
+        "RMSE_horario": 1.7389,
+        "MAE_total_diario": 17.657,
+        "exactitud_nivel_riesgo": 0.4405,
+        "recall_horas_alto_riesgo": 0.1429,
+        "precision_horas_alto_riesgo": 0.8333,
+        "aciertos_top6_horas": 0.4048
+      },
+      "Ingenuo estacional": {
+        "MAE_horario": 1.9167,
+        "RMSE_horario": 2.8284,
+        "MAE_total_diario": 35.714,
+        "exactitud_nivel_riesgo": 0.3631,
+        "recall_horas_alto_riesgo": 0.1714,
+        "precision_horas_alto_riesgo": 0.1579,
+        "aciertos_top6_horas": 0.381
+      },
+      "Perfil horario": {
+        "MAE_horario": 1.1997,
+        "RMSE_horario": 1.8166,
+        "MAE_total_diario": 21.008,
+        "exactitud_nivel_riesgo": 0.5357,
+        "recall_horas_alto_riesgo": 0.1429,
+        "precision_horas_alto_riesgo": 0.4545,
+        "aciertos_top6_horas": 0.381
+      },
+      "Oráculo (λ real)": {
+        "MAE_horario": 0.9964,
+        "RMSE_horario": 1.3127,
+        "MAE_total_diario": 7.967,
+        "exactitud_nivel_riesgo": 0.5536,
+        "recall_horas_alto_riesgo": 0.2857,
+        "precision_horas_alto_riesgo": 0.9091,
+        "aciertos_top6_horas": 0.381
+      }
+    }
+  },
+  "WiFi (PMKID)": {
+    "segmento": "WiFi (PMKID)",
+    "orden_arima": "ARIMA(2,0,2)",
+    "backend_arima": "numpy (Hannan-Rissanen)",
+    "backend_lstm": "numpy (BPTT + Adam)",
+    "umbral_medio": 1.0,
+    "umbral_alto": 2.0,
+    "perdida_lstm_final": 0.01437,
+    "metricas": {
+      "ARIMA": {
+        "MAE_horario": 0.8596,
+        "RMSE_horario": 1.1207,
+        "MAE_total_diario": 7.238,
+        "exactitud_nivel_riesgo": 0.3512,
+        "recall_horas_alto_riesgo": 0.0,
+        "precision_horas_alto_riesgo": NaN,
+        "aciertos_top6_horas": 0.3571
+      },
+      "LSTM": {
+        "MAE_horario": 0.8328,
+        "RMSE_horario": 1.094,
+        "MAE_total_diario": 5.857,
+        "exactitud_nivel_riesgo": 0.4464,
+        "recall_horas_alto_riesgo": 0.0513,
+        "precision_horas_alto_riesgo": 1.0,
+        "aciertos_top6_horas": 0.3095
+      },
+      "Ingenuo estacional": {
+        "MAE_horario": 1.0595,
+        "RMSE_horario": 1.5158,
+        "MAE_total_diario": 7.429,
+        "exactitud_nivel_riesgo": 0.3631,
+        "recall_horas_alto_riesgo": 0.2564,
+        "precision_horas_alto_riesgo": 0.2632,
+        "aciertos_top6_horas": 0.2857
+      },
+      "Perfil horario": {
+        "MAE_horario": 0.858,
+        "RMSE_horario": 1.0944,
+        "MAE_total_diario": 7.408,
+        "exactitud_nivel_riesgo": 0.4405,
+        "recall_horas_alto_riesgo": 0.2051,
+        "precision_horas_alto_riesgo": 0.5,
+        "aciertos_top6_horas": 0.3571
+      },
+      "Oráculo (λ real)": {
+        "MAE_horario": 0.8539,
+        "RMSE_horario": 1.0559,
+        "MAE_total_diario": 3.094,
+        "exactitud_nivel_riesgo": 0.4762,
+        "recall_horas_alto_riesgo": 0.0769,
+        "precision_horas_alto_riesgo": 0.5,
+        "aciertos_top6_horas": 0.381
+      }
+    }
+  }
+}

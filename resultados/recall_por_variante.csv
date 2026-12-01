@@ -1,0 +1,9 @@
+variante,clase,n,recall_rf,recall_reglas
+hijack,pppoe_spoof,84,1.0,0.75
+multi_bssid,pmkid,96,1.0,0.9792
+onu_clone,pppoe_spoof,76,1.0,1.0
+padi_flood,pppoe_spoof,71,1.0,1.0
+rapido,pmkid,139,1.0,0.8417
+rogue_ac,pppoe_spoof,101,1.0,0.5842
+sigiloso_wan,pppoe_spoof,51,0.902,0.0
+sigiloso_wifi,pmkid,53,1.0,0.0

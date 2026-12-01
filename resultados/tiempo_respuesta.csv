@@ -1,0 +1,4 @@
+esquema,ataques,MTTR_media_s,mediana_s,p90_s,contenidos_<2min_%
+Mitigación asistida por IA,671,74.4,34.3,58.9,92.3
+Reglas estáticas,671,602.2,43.0,2161.6,71.5
+Respuesta manual,671,2081.3,1815.5,3427.4,0.0

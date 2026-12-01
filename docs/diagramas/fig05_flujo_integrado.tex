@@ -1,0 +1,41 @@
+% Fuente TikZ de la figura del documento (Sección V). Compilar con: xelatex fig05_flujo_integrado.tex
+\documentclass[border=4pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\newfontfamily\diag{DejaVu Sans}
+\setmonofont{Liberation Mono}[Mapping=]
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,fit,backgrounds}
+\definecolor{azF}{HTML}{DCE6F1}\definecolor{azB}{HTML}{1F4E79}
+\definecolor{naF}{HTML}{FDE4D6}\definecolor{naB}{HTML}{C55A11}
+\definecolor{veF}{HTML}{E2EFDA}\definecolor{veB}{HTML}{548235}
+\definecolor{grB}{HTML}{595959}
+\tikzset{
+ caja/.style={draw=azB,fill=azF,rounded corners=4pt,line width=0.6pt,align=center,font=\diag\fontsize{6.6}{7.8}\selectfont,inner sep=3pt},
+ ia/.style={caja,draw=naB,fill=naF},
+ dato/.style={caja,draw=veB,fill=veF},
+ dec/.style={draw=azB,fill=white,diamond,aspect=2.2,line width=0.6pt,align=center,font=\diag\fontsize{6.2}{7}\selectfont,inner sep=0.5pt},
+ fl/.style={-{Stealth[length=4pt]},draw=azB,line width=0.6pt},
+ et/.style={font=\diag\fontsize{6}{7}\selectfont,text=black},
+}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\t/\s in {0/{Equipos de acceso\\(AC / OLT / AP)}/caja, 2.45/{Sonda de captura\\(tshark)}/caja, 4.9/{Extracción de\\características}/caja, 7.35/{Detección (IA)\\RF + Isolation Forest}/ia, 9.8/{Mitigación (IA)\\motor de decisión}/ia, 12.25/{Histórico de\\eventos}/dato, 14.7/{Pronóstico (IA)\\ARIMA / LSTM}/ia, 17.15/{Panel de\\alertas}/caja}{
+ \node[\s,minimum width=2.15cm,minimum height=0.8cm] at (\x,0) {\t};
+ \draw[grB,dashed,line width=0.4pt] (\x,-0.45) -- (\x,-4.8);}
+\draw[fl] (0,-0.9) -- node[et,above]{(1) tráfico continuo} (2.45,-0.9);
+\draw[fl] (2.45,-1.35) -- node[et,above]{PCAP cada 60 s} (4.9,-1.35);
+\draw[fl] (4.9,-1.8) -- node[et,above]{(2) registro CSV} (7.35,-1.8);
+\draw[fl] (7.35,-2.25) -- node[et,above]{(3) clase + confianza} (9.8,-2.25);
+\draw[fl,draw=naB] (9.8,-2.7) -- node[et,above,pos=0.5,text=naB]{(4) comando de contención (red de gestión)} (0,-2.7);
+\draw[fl] (9.8,-3.15) -- node[et,above]{evento + acción} (12.25,-3.15);
+\draw[fl] (9.8,-3.6) -- node[et,above,pos=0.82]{alerta (JSON)} (17.15,-3.6);
+\draw[fl] (12.25,-4.05) -- node[et,above]{(5) 1 vez al día} (14.7,-4.05);
+\draw[fl] (14.7,-4.5) -- node[et,above]{riesgo 24 h} (17.15,-4.5);
+\draw[line width=0.5pt,draw=grB] (-1.3,-0.75) -- (-1.3,-3.7);
+\node[et,rotate=90,text=grB] at (-1.5,-2.2) {tiempo casi real};
+\draw[line width=0.5pt,draw=grB] (-1.3,-3.9) -- (-1.3,-4.65);
+\node[et,rotate=90,text=grB] at (-1.5,-4.27) {asíncrono};
+\end{tikzpicture}
+\end{document}
